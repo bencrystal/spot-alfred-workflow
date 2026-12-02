@@ -1,0 +1,455 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>bundleid</key>
+	<string>com.bencrystal.spot</string>
+	<key>category</key>
+	<string>Productivity</string>
+	<key>connections</key>
+	<dict>
+		<key>SP-ACTION</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>SP-NOTIFY</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+		<key>SP-EXT</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>SP-ACTION</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+		<key>SP-FILTER-SHUF</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>SP-ACTION</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+		<key>SP-FILTER-SPOT</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>SP-ACTION</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+	</dict>
+	<key>createdby</key>
+	<string>Ben Crystal</string>
+	<key>description</key>
+	<string>Search and control Spotify without bringing the app forward</string>
+	<key>disabled</key>
+	<false/>
+	<key>name</key>
+	<string>Spot</string>
+	<key>objects</key>
+	<array>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>alfredfiltersresults</key>
+				<false/>
+				<key>alfredfiltersresultsmatchmode</key>
+				<integer>0</integer>
+				<key>argumenttreatemptyqueryasnil</key>
+				<false/>
+				<key>argumenttrimmode</key>
+				<integer>0</integer>
+				<key>argumenttype</key>
+				<integer>1</integer>
+				<key>escaping</key>
+				<integer>102</integer>
+				<key>keyword</key>
+				<string>{var:keyword_spot}</string>
+				<key>queuedelaycustom</key>
+				<integer>3</integer>
+				<key>queuedelayimmediatelyinitially</key>
+				<true/>
+				<key>queuedelaymode</key>
+				<integer>1</integer>
+				<key>queuemode</key>
+				<integer>1</integer>
+				<key>runningsubtext</key>
+				<string>Searching Spotify…</string>
+				<key>script</key>
+				<string>exec /usr/bin/python3 "./spot.py" filter "$1"</string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string></string>
+				<key>subtext</key>
+				<string>artist / album / playlist / song · a|al|pl|t to narrow · next prev pause like vol</string>
+				<key>title</key>
+				<string>Spotify</string>
+				<key>type</key>
+				<integer>5</integer>
+				<key>withspace</key>
+				<true/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.input.scriptfilter</string>
+			<key>uid</key>
+			<string>SP-FILTER-SPOT</string>
+			<key>version</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>alfredfiltersresults</key>
+				<false/>
+				<key>alfredfiltersresultsmatchmode</key>
+				<integer>0</integer>
+				<key>argumenttreatemptyqueryasnil</key>
+				<false/>
+				<key>argumenttrimmode</key>
+				<integer>0</integer>
+				<key>argumenttype</key>
+				<integer>0</integer>
+				<key>escaping</key>
+				<integer>102</integer>
+				<key>keyword</key>
+				<string>{var:keyword_shuf}</string>
+				<key>queuedelaycustom</key>
+				<integer>3</integer>
+				<key>queuedelayimmediatelyinitially</key>
+				<true/>
+				<key>queuedelaymode</key>
+				<integer>1</integer>
+				<key>queuemode</key>
+				<integer>1</integer>
+				<key>runningsubtext</key>
+				<string>Searching Spotify…</string>
+				<key>script</key>
+				<string>exec /usr/bin/python3 "./spot.py" filter --shuffle "$1"</string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string></string>
+				<key>subtext</key>
+				<string>shuffle an artist, album or playlist</string>
+				<key>title</key>
+				<string>Shuffle on Spotify</string>
+				<key>type</key>
+				<integer>5</integer>
+				<key>withspace</key>
+				<true/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.input.scriptfilter</string>
+			<key>uid</key>
+			<string>SP-FILTER-SHUF</string>
+			<key>version</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>concurrently</key>
+				<true/>
+				<key>escaping</key>
+				<integer>102</integer>
+				<key>script</key>
+				<string>exec /usr/bin/python3 "./spot.py" do "$1"</string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string></string>
+				<key>type</key>
+				<integer>5</integer>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.action.script</string>
+			<key>uid</key>
+			<string>SP-ACTION</string>
+			<key>version</key>
+			<integer>2</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>lastpathcomponent</key>
+				<false/>
+				<key>onlyshowifquerypopulated</key>
+				<true/>
+				<key>removeextension</key>
+				<false/>
+				<key>text</key>
+				<string>{query}</string>
+				<key>title</key>
+				<string>Spotify</string>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.output.notification</string>
+			<key>uid</key>
+			<string>SP-NOTIFY</string>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>triggerid</key>
+				<string>do</string>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.trigger.external</string>
+			<key>uid</key>
+			<string>SP-EXT</string>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
+	</array>
+	<key>readme</key>
+	<string>## Setup
+
+Spotify's Web API requires that each person uses their own (free) developer app, and since February 2026 the account that creates it must be Spotify Premium.
+
+1. Open the Spotify Developer Dashboard, click **Create app**, and give it any name and description.
+2. Under **Redirect URIs** add `http://127.0.0.1:15298/callback` and save.
+3. Copy the app's **Client ID** into the Workflow's Configuration. The Client Secret is optional.
+4. In Alfred, type `spot login` and press ↩. Your browser opens once so you can approve the connection.
+
+The workflow runs on the `python3` that ships with macOS (Apple's Command Line Tools) and needs no other software.
+
+## Usage
+
+Search artists, albums, songs, and playlists via the `spot` keyword. Your own playlists show up first.
+
+
+* ↩ Play in order.
+* ⌘↩ Shuffle.
+* ⌥↩ Show in the Spotify app.
+* ⇧↩ Save to your library (like a song, save an album or playlist, follow an artist).
+* ⌃↩ Add the song to the queue.
+* ⌘C Copy the Spotify link.
+
+Narrow the search by starting with `a` (artists), `al` (albums), `pl` (playlists), or `t` (songs): `spot al wallsocket`.
+
+Alternatively, shuffle an artist, album, or playlist via the `shuf` keyword. The search is the same, but ↩ shuffles and ⌘↩ plays in order.
+
+
+Type `spot` on its own to see what is playing and the transport controls.
+
+
+* ↩ Play or pause.
+* ⌘↩ Next track.
+* ⌥↩ Show the current track in Spotify.
+* ⇧↩ Add the current track to Liked Songs.
+
+The controls are also keywords of their own, so `spot next`, `spot prev`, `spot pause`, `spot play`, `spot shuffle`, `spot repeat`, `spot like`, `spot liked`, `spot vol 40`, and `spot mute` each run as soon as you press ↩.
+
+Move playback to another Spotify Connect speaker via `spot dev`.
+
+
+Configure the Hotkey for faster triggering. The `spot` and `shuf` keywords can be changed in the Workflow's Configuration.
+
+## How it works
+
+* Search and playback use the Spotify Web API with your own developer app, so nothing is shared with a third party.
+* Playback is sent to the Spotify app on your Mac over Spotify Connect, which is why the app never steals focus. If that is not possible (no Premium, or the app is not available as a device) the workflow falls back to AppleScript and hands focus back to the app you were in.
+* Liked Songs always plays through AppleScript, because the Web API cannot play that collection.
+* Login uses PKCE and is stored in the workflow's data folder. `spot logout` forgets it.
+* Album art is cached in the workflow's cache folder after the first search.</string>
+	<key>uidata</key>
+	<dict>
+		<key>SP-ACTION</key>
+		<dict>
+			<key>xpos</key>
+			<integer>320</integer>
+			<key>ypos</key>
+			<integer>130</integer>
+		</dict>
+		<key>SP-EXT</key>
+		<dict>
+			<key>xpos</key>
+			<integer>50</integer>
+			<key>ypos</key>
+			<integer>340</integer>
+		</dict>
+		<key>SP-FILTER-SHUF</key>
+		<dict>
+			<key>xpos</key>
+			<integer>50</integer>
+			<key>ypos</key>
+			<integer>200</integer>
+		</dict>
+		<key>SP-FILTER-SPOT</key>
+		<dict>
+			<key>xpos</key>
+			<integer>50</integer>
+			<key>ypos</key>
+			<integer>60</integer>
+		</dict>
+		<key>SP-NOTIFY</key>
+		<dict>
+			<key>xpos</key>
+			<integer>570</integer>
+			<key>ypos</key>
+			<integer>130</integer>
+		</dict>
+	</dict>
+	<key>userconfigurationconfig</key>
+	<array>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string></string>
+				<key>placeholder</key>
+				<string>32 hex characters</string>
+				<key>required</key>
+				<true/>
+				<key>trim</key>
+				<true/>
+			</dict>
+			<key>description</key>
+			<string>From your app at developer.spotify.com/dashboard. Its Redirect URI must match the one below.</string>
+			<key>label</key>
+			<string>Spotify Client ID</string>
+			<key>type</key>
+			<string>textfield</string>
+			<key>variable</key>
+			<string>SPOTIFY_CLIENT_ID</string>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string></string>
+				<key>placeholder</key>
+				<string></string>
+				<key>required</key>
+				<false/>
+				<key>trim</key>
+				<true/>
+			</dict>
+			<key>description</key>
+			<string>Only needed to search before running the login. Leave empty to keep the app a public PKCE client.</string>
+			<key>label</key>
+			<string>Spotify Client Secret (optional)</string>
+			<key>type</key>
+			<string>textfield</string>
+			<key>variable</key>
+			<string>SPOTIFY_CLIENT_SECRET</string>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string>http://127.0.0.1:15298/callback</string>
+				<key>placeholder</key>
+				<string></string>
+				<key>required</key>
+				<true/>
+				<key>trim</key>
+				<true/>
+			</dict>
+			<key>description</key>
+			<string>Must be registered on your Spotify app exactly as written here.</string>
+			<key>label</key>
+			<string>Redirect URI</string>
+			<key>type</key>
+			<string>textfield</string>
+			<key>variable</key>
+			<string>SPOTIFY_REDIRECT_URI</string>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string>US</string>
+				<key>placeholder</key>
+				<string></string>
+				<key>required</key>
+				<false/>
+				<key>trim</key>
+				<true/>
+			</dict>
+			<key>description</key>
+			<string>Two-letter country code used for search results before you log in.</string>
+			<key>label</key>
+			<string>Market</string>
+			<key>type</key>
+			<string>textfield</string>
+			<key>variable</key>
+			<string>SPOTIFY_MARKET</string>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string>spot</string>
+				<key>placeholder</key>
+				<string></string>
+				<key>required</key>
+				<true/>
+				<key>trim</key>
+				<true/>
+			</dict>
+			<key>description</key>
+			<string></string>
+			<key>label</key>
+			<string>Keyword: search &amp; control</string>
+			<key>type</key>
+			<string>textfield</string>
+			<key>variable</key>
+			<string>keyword_spot</string>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string>shuf</string>
+				<key>placeholder</key>
+				<string></string>
+				<key>required</key>
+				<true/>
+				<key>trim</key>
+				<true/>
+			</dict>
+			<key>description</key>
+			<string>Same search, but ↩ shuffles.</string>
+			<key>label</key>
+			<string>Keyword: shuffle</string>
+			<key>type</key>
+			<string>textfield</string>
+			<key>variable</key>
+			<string>keyword_shuf</string>
+		</dict>
+	</array>
+	<key>variablesdontexport</key>
+	<array/>
+	<key>version</key>
+	<string>1.0.0</string>
+	<key>webaddress</key>
+	<string>https://github.com/bencrystal/spot-alfred-workflow</string>
+</dict>
+</plist>
